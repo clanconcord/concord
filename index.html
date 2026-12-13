@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Concord AI — поиск покупателей для вашего бизнеса</title>
+<meta name="description" content="Находите потенциальных покупателей по товару и региону. До 50 компаний в PDF с контактами, оценкой от 0 до 100 и историей закупок. Попробуйте в Telegram.">
+<link rel="icon" href="assets/mark.svg">
+<link rel="preload" href="assets/manrope.ttf" as="font" type="font/ttf" crossorigin>
+
+<link rel="stylesheet" href="style.css">
+
+<script src="site.js" defer></script>
+</head>
+<body id="top">
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+<symbol id="tg" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M21.98 3.27c.78-.3 1.4.18 1.16 1.42l-3.32 15.6c-.24 1.1-.9 1.36-1.82.84l-5.06-3.74-2.44 2.36c-.27.27-.49.49-1 .49l.36-5.15L19.25 6.6c.41-.36-.09-.56-.64-.2L7 13.72l-5-1.56c-1.1-.35-1.13-1.1.23-1.63z"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8m-8 4h6"/></symbol>
+<symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="flame" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 1C13 8 3 10 4 16c.7 5 5 7 8 7 5 0 9-4 8.5-9-.2-2-1-3.9-2.7-5.7.2 2-1 3.4-2 3.6C17 6.2 14 2.7 12 1Z"/><path fill="#fff" stroke="none" d="M12 13c1 3 4 4 3 7-1 3-6 2-6-1 0-2 2-3 3-6"/></symbol>
+<symbol id="company" viewBox="0 0 24 24"><path d="M3 21V4a1 1 0 0 1 1-1h10v18m0-13h6v13M1 21h22M7 7h3m-3 4h3m-3 4h3m7-3h.1m-.1 4h.1"/></symbol>
+<symbol id="radar" viewBox="0 0 24 24"><path d="M21.8 10a10 10 0 1 1-7.9-7.8M18 11a6 6 0 1 1-5-5M12 12 22 2"/><circle cx="12" cy="12" r="1.25"/></symbol>
+<symbol id="meter" viewBox="0 0 24 24"><path d="M2.5 18a10 10 0 1 1 19 0H2.5ZM12 14l5-6M5 12h1m1-5 .7.7M12 5v1m6 6h1"/><circle cx="12" cy="14" r="1"/></symbol>
+<symbol id="repeat" viewBox="0 0 24 24"><path d="m16 2 4 4-4 4M20 6H8a5 5 0 0 0-5 5m5 11-4-4 4-4m-4 4h12a5 5 0 0 0 5-5"/></symbol>
+</svg>
+<header><div class="wrap bar">
+<a class="logo" href="#top"><img src="assets/mark.svg" width="38" height="36" alt="">Concord <span>AI</span></a>
+<nav id="links"><a href="#how">Подбор</a><a href="#report">Отчёт</a><a href="#prices">Тарифы</a><a href="#roadmap">В планах</a><a href="#questions">Вопросы</a></nav>
+<a class="btn small" href="https://t.me/clanconcordbot" target="_blank" rel="noopener">Открыть бота <svg><use href="#up"/></svg></a>
+<button id="menu" aria-label="Меню" aria-expanded="false" aria-controls="links"><i></i><i></i></button>
+</div></header>
+<main>
+<section class="hero wrap">
+<div class="intro">
+<h1>Вы знаете, что<br>продавать.<br><em>Мы найдём кому.</em></h1>
+<div>
+<p>Напишите в Telegram, что продаёте и где. ИИ определит отрасли покупателей, а Concord AI подберёт до 50 компаний. В PDF — доступные контакты, история закупок и оценка каждой компании. Так проще решить, кому звонить первым.</p>
+<div class="actions"><a class="btn" target="_blank" rel="noopener" href="https://t.me/clanconcordbot"><svg><use href="#tg"/></svg>Попробовать</a><a class="outline" href="assets/concord-demo.pdf" target="_blank" rel="noopener">Пример PDF <svg><use href="#up"/></svg></a></div>
+</div></div>
+<div class="map" id="how">
+<div class="maphead"><span>Выберите товар</span><span>Выберите покупателя</span></div>
+<div class="branches">
+<div class="products" role="group" aria-label="Выберите товар для примера">
+<button aria-pressed="false">Спецтехника</button>
+<button aria-pressed="true">Кофе в зёрнах</button>
+<button aria-pressed="false">Упаковка</button>
+</div>
+<svg class="flow" preserveAspectRatio="none" viewBox="0 0 700 340" aria-hidden="true"></svg>
+<ul class="buyers" aria-live="polite"><li>Кофейни</li><li>Отели</li><li>Операторы вендинга</li><li>Рестораны</li></ul>
+</div>
+<div class="insight" aria-live="polite"><strong></strong><p></p></div></div>
+</section>
+<section class="demo" id="report"><div class="wrap section duo">
+<div class="copy">
+<div class="eyebrow"><span></span>Пример отчёта</div>
+<h2>С кого начать<br>обзвон?</h2>
+<p>Посмотрите, кто уже покупал похожую технику по госконтрактам и сколько заплатил. Рядом с каждой компанией — оценка от 0 до 100. Она учитывает закупки, налоги, долги и численность сотрудников.</p>
+<a class="btn" href="assets/concord-demo.pdf" target="_blank" rel="noopener"><svg><use href="#file"/></svg>Открыть PDF <svg><use href="#up"/></svg></a>
+</div>
+<div class="sample">
+<div class="samplehead"><b>Спецтехника · Москва</b><span>Демо</span></div>
+<div class="filters" role="group" aria-label="Категория компании"><button aria-pressed="true">Горячие</button><button aria-pressed="false">Тёплые</button><button aria-pressed="false">Холодные</button><button aria-pressed="false">Риск</button></div>
+<div id="profile" aria-live="polite">
+<div class="firm"><div><h3>ООО «СтройМеханизация»</h3><span id="staff">Строительство зданий · 48 сотрудников</span></div><b class="ring">92</b></div>
+<div class="reason"><b>Поставка экскаватора-погрузчика</b><p>Контракт на 8,5 млн ₽ от 15 октября 2026 года. Есть опыт закупки похожей техники.</p></div>
+<div class="details">+7 (495) 120-45-67 · info@stroymeh.ru</div>
+</div></div>
+</div></section>
+<section class="wrap section duo comparison">
+<div><h2>Что бот сделает<br>за вас</h2>
+<a class="pages" href="assets/concord-demo.pdf" target="_blank" rel="noopener" aria-label="Открыть демо-отчёт PDF"><img src="assets/page1.webp" alt="" loading="lazy"><img src="assets/page2.webp" alt="" loading="lazy"></a></div>
+<table><thead><tr><th>Вручную</th><th>С Concord AI</th></tr></thead>
+<tbody>
+<tr><td>Решить, кому предложить товар</td><td>ИИ подбирает отрасли</td></tr>
+<tr><td>Искать компании по одной</td><td>До 50 компаний за запрос без повторов</td></tr>
+<tr><td>Сопоставить долги и налоги</td><td>Оценка каждой компании от 0 до 100</td></tr>
+<tr><td>Просмотреть госконтракты</td><td>Суммы и даты похожих закупок</td></tr>
+<tr><td>Свести контакты в таблицу</td><td>Один PDF для отдела продаж</td></tr>
+</tbody></table></section>
+<section id="prices"><div class="wrap section">
+<div class="pricehead"><h2>Тарифы</h2><p>Стоимость одного отчёта. Выберите, сколько компаний нужно вашей команде.</p></div>
+<div class="rates">
+<article><h3>Старт</h3><div class="matrix" data-count="10" aria-hidden="true"></div><span>До 10 компаний</span><strong>490 ₽</strong></article>
+<article><h3>Бизнес</h3><div class="matrix" data-count="25" aria-hidden="true"></div><span>До 25 компаний</span><strong>990 ₽</strong></article>
+<article><h3>Профи</h3><div class="matrix" data-count="50" aria-hidden="true"></div><span>До 50 компаний</span><strong>1 990 ₽</strong></article>
+</div>
+<div class="pricefoot"><p>Цены «Старт» и «Бизнес» предварительные.</p><a class="btn" href="https://t.me/clanconcordbot" target="_blank" rel="noopener"><svg><use href="#tg"/></svg>Заказать отчёт</a></div>
+</div></section>
+<section id="roadmap" class="wrap section"><h2>В планах</h2>
+<div class="directions">
+<article><svg viewBox="0 0 360 200" aria-hidden="true"></svg><h3>Поиск поставщиков</h3><p>Найти производителей и продавцов нужного товара в вашем регионе.</p></article>
+<article><svg viewBox="0 0 360 200" aria-hidden="true"></svg><h3>Анализ конкурентов</h3><p>Сравнить ассортимент, цены и условия поставки.</p></article>
+<article><svg viewBox="0 0 360 200" aria-hidden="true"></svg><h3>Исследование рынка</h3><p>Оценить спрос в разных регионах перед выходом на новый рынок.</p></article>
+</div></section>
+<section id="questions" class="wrap section duo faq">
+<div><h2>Вопросы</h2></div>
+<div>
+<details open><summary>Как начать поиск?</summary><p>Откройте @clanconcordbot в Telegram, нажмите «Старт», ознакомьтесь с документами и выберите «Найти покупателей». Для начала достаточно товара и города или региона.</p></details>
+<details><summary>Какие компании попадают в отчёт?</summary><p>В одном отчёте до 50 юридических лиц из реестра малого и среднего бизнеса. Отбор учитывает основной вид деятельности и регион регистрации. В следующих отчётах сервис исключает компании, которые уже показывал вам.</p></details>
+<details><summary>Что означает «горячий лид»?</summary><p>У компании есть госконтракт на закупку похожего товара. В отчёте видно, что и на какую сумму закупали. Текущий интерес к вашему предложению стоит уточнить у компании.</p></details>
+<details><summary>Какие контакты я получу?</summary><p>Телефоны, корпоративную почту и сайты, когда эти сведения доступны. Состав контактов отличается у разных компаний. В демо-отчёте используются иллюстративные данные.</p></details>
+<details><summary>Где найти предыдущие заказы?</summary><p>История доступна в Telegram в разделе «Мои заказы». Управлять данными и согласиями можно в личном кабинете.</p></details>
+<details><summary>Как заказать отчёт?</summary><p>Перейдите в <a href="https://t.me/clanconcordbot" target="_blank" rel="noopener">@clanconcordbot</a> и укажите товар и регион. Для знакомства с форматом откройте демо-отчёт на этой странице.</p></details>
+</div>
+</section>
+<section class="finish"><svg viewBox="0 0 1440 380" preserveAspectRatio="none" aria-hidden="true"></svg><div class="wrap"><h2>Что вы продаёте?</h2><p>Напишите боту, например, «Продаю спецтехнику в Москве».</p><a class="btn" href="https://t.me/clanconcordbot" target="_blank" rel="noopener"><svg><use href="#tg"/></svg>Заказать отчёт</a></div></section>
+</main>
+<footer class="wrap"><a class="logo" href="#top"><img src="assets/mark.svg" width="32" height="30" alt="">Concord <span>AI</span></a><span>© 2026 Concord AI</span><a href="assets/concord-demo.pdf" download>Скачать демо-отчёт ↓</a></footer>
+</body></html>
